@@ -1,0 +1,13 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+# Dock shows only running apps. Re-runs whenever this script changes.
+set -e
+
+echo "Configuring Dock: running apps only"
+# Remove all pinned apps
+defaults write com.apple.dock persistent-apps -array
+# Only show currently running apps
+defaults write com.apple.dock static-only -bool true
+
+killall Dock
+{{ end -}}
