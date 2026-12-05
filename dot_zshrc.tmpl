@@ -27,8 +27,8 @@ export PATH="/opt/homebrew/opt/mysql-client/bin:$PATH"
 export ZSH="$HOME/.oh-my-zsh"
 
 # Home Assistant CLI
-export HASS_SERVER={{ onepasswordRead "op://Private/Home Assistant CLI/server" | quote }}
-export HASS_TOKEN={{ onepasswordRead "op://Private/Home Assistant CLI/credential" | quote }}
+export HASS_SERVER={{ printf "https://%s" (onepasswordRead "op://Private/rrlj4ofgnidj4hqi452sopb7ea/hostname") | quote }}
+export HASS_TOKEN={{ onepasswordRead "op://Private/rrlj4ofgnidj4hqi452sopb7ea/credential" | quote }}
 
 # 1Password SSH agent
 export SSH_AUTH_SOCK=~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock
