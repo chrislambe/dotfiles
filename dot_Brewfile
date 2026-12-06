@@ -1,0 +1,33 @@
+brew 'chezmoi'
+brew 'commitizen'
+brew 'direnv'
+brew 'dust'
+brew 'gh'
+brew 'git'
+# brew 'imagemagick'
+brew 'jq'
+brew 'lsd'
+brew 'mas'
+brew 'nodenv'
+brew 'pgcli'
+
+cask '1password'
+cask 'bruno'
+cask 'docker'
+cask 'element'
+cask 'google-chrome'
+cask 'legcord'
+cask 'little-snitch'
+cask 'obsidian'
+cask 'raycast'
+cask 'rectangle-pro'
+cask 'signal'
+cask 'slack'
+cask 'visual-studio-code'
+cask 'warp'
+cask 'whatsapp'
+cask 'zen'
+
+# Mac App Store (requires being signed in to the App Store; paid apps must already be purchased)
+mas 'Infuse', id: 1136220934
+mas 'Reeder Classic', id: 1529448980
