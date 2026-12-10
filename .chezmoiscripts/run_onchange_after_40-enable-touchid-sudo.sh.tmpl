@@ -1,0 +1,17 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+# Use Touch ID for sudo. Writes /etc/pam.d/sudo_local, which (unlike
+# /etc/pam.d/sudo) survives macOS updates. Re-runs whenever this script changes.
+set -e
+
+SUDO_LOCAL=/etc/pam.d/sudo_local
+LINE='auth       sufficient     pam_tid.so'
+
+# Already enabled: skip so we don't prompt for a password needlessly
+if [ -f "$SUDO_LOCAL" ] && grep -q '^[[:space:]]*auth[[:space:]].*pam_tid\.so' "$SUDO_LOCAL"; then
+  exit 0
+fi
+
+echo "Enabling Touch ID for sudo"
+printf '# sudo_local: managed by chezmoi\n%s\n' "$LINE" | sudo tee "$SUDO_LOCAL" >/dev/null
+{{ end -}}
