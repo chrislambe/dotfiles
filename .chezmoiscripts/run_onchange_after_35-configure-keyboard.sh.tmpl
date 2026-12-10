@@ -1,0 +1,10 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+# Keyboard settings. Re-runs whenever this script changes.
+set -e
+
+echo "Configuring keyboard: key repeat instead of press-and-hold accent menu"
+# Holding a key repeats it rather than showing the accented-character popup.
+# Takes effect in each app after it is restarted.
+defaults write -g ApplePressAndHoldEnabled -bool false
+{{ end -}}
