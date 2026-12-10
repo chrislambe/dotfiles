@@ -4,8 +4,13 @@
 set -e
 
 if [ "$(uname -s)" = "Darwin" ]; then
-  # must agree to Xcode license to install Homebrew
-  sudo xcodebuild -license accept
+  # Homebrew requires the Xcode license to be accepted, but only when full
+  # Xcode.app is the active developer dir. With just the Command Line Tools
+  # (or nothing installed yet) `xcodebuild` is a stub that errors/prompts, and
+  # the Homebrew installer will install the CLT itself.
+  case "$(xcode-select -p 2>/dev/null)" in
+    *.app/*) sudo xcodebuild -license accept ;;
+  esac
 
   if ! command -v brew >/dev/null 2>&1; then
     echo "Installing homebrew"
