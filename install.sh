@@ -20,7 +20,7 @@ if [ "$(uname -s)" = "Darwin" ]; then
     eval "$(/opt/homebrew/bin/brew shellenv)"
   fi
 
-  brew install chezmoi 1password-cli
+  brew install chezmoi 1password 1password-cli
 fi
 
 # Secrets in .zshrc come from 1Password; make sure `op` is signed in first.
